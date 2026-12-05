@@ -1,17 +1,24 @@
 from pathlib import Path
 import random
 
+# путик файлам
 LEVEL_FILES = {
     "easy": "data/easy.txt",
     "medium": "data/medium.txt",
     "hard": "data/hard.txt"
 }
 
+# количество попыток для каждого уровня
+LEVEL_ATTEMPTS = {
+    "easy": 8,
+    "medium": 7,
+    "hard": 5
+}
 
 def load_words(level_name: str) -> list[str]:
     """Читает слова из файла."""
-    if level in LEVEL_FILES:
-        file_path = Path(LEVEL_FILES[level])
+    if level_name in LEVEL_FILES:
+        file_path = Path(LEVEL_FILES[level_name])
     else:
         raise ValueError("Неизвестный уровень сложности")
 
@@ -27,7 +34,7 @@ def load_words(level_name: str) -> list[str]:
     if len(words) == 0:
         raise ValueError("Файл пустой")
 
-    return(words)
+    return words 
 
 
 def get_random_word(words: list[str]) -> str:
