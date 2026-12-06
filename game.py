@@ -20,7 +20,7 @@ class HangmanGame:
 
     def check_letter(self, letter: str) -> str:
         """Обработка введенной буквы."""
-        char = char.lower()
+        char = letter.lower()
         if char in self.guessed_letters: # буква уже была введена
             return "Такая буква уже была"
         elif char in self.word: # буква есть в слове, добавляем в угаданные

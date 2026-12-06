@@ -23,7 +23,7 @@ def choose_level() -> str:
         else: 
             print("Ошибка! Введите 1, 2 или 3.")
 
-        return LEVEL_CHOICES[choice][1]
+    return LEVEL_CHOICES[choice][1]
 
 
 def get_player_letter() -> str:
