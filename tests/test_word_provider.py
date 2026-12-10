@@ -61,3 +61,13 @@ def test_random_word():
     words = ["кот", "дом", "лес"]
     result = get_random_word(words)
     assert result in words
+
+def test_invalid_word_in_file(tmp_path, monkeypatch):
+    """Ошибка при наличии цифр в слове."""
+    bad_file = tmp_path / "bad.txt"
+    bad_file.write_text("кот\nдом1\nлес", encoding="utf-8")
+    
+    monkeypatch.setitem(word_provider.LEVEL_FILES, "easy", bad_file)
+    
+    with pytest.raises(ValueError):
+        word_provider.load_words("easy")
