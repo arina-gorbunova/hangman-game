@@ -3,7 +3,7 @@ class HangmanGame:
     def __init__(
             self,
             word: str,
-            max_attempts = int
+            max_attempts: int
     ):
         self.word = word.lower() # загаданное слово
         self.guessed_letters = set() # названные буквы
