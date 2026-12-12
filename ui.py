@@ -1,3 +1,5 @@
+import re
+
 # уровни сложности
 LEVEL_CHOICES = {
     "1": ("Лёгкий (8 попыток)", "easy"),
@@ -34,8 +36,8 @@ def get_player_letter() -> str:
             if len(letter) != 1:
                 print("Ошибка! введите только одну букву.")
                 continue
-            if not letter.isalpha():
-                raise ValueError("Вы ввели не букву!") # проверка корректного ввода
+            if not re.fullmatch(r"[а-яё]", letter, re.IGNORECASE):
+                raise ValueError("Разрешены только русские буквы!") # проверка корректного ввода
             
             return letter.lower() 
 

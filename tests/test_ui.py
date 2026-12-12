@@ -44,3 +44,14 @@ def test_get_player_letter_invalid(monkeypatch):
     )
 
     assert ui.get_player_letter() == "а"
+
+def test_get_player_letter_only_russian(monkeypatch):
+    """Тест: проверка, что английские буквы отклоняются."""
+    answers = iter(["a", "к"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers)
+    )
+    
+    assert ui.get_player_letter() == "к"
